@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>More of Us – Harmonia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f4ee;--card:#fff;--tx:#1a1816;--tx2:#6f6a61;--ln:#e6e0d4;--gold:#b08d57;--gold2:#d4b27a;--ink:#14110f;--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12100e;--card:#1b1815;--tx:#f3efe7;--tx2:#a39d91;--ln:#2e2a25;--ink:#0b0a09}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:#f5f1ea;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #ffffff14}
+.lg{display:flex;align-items:center;gap:10px;font:600 21px var(--serif);letter-spacing:.22em;text-transform:uppercase}.lg svg{width:30px;height:30px}
+header a.n{color:var(--gold2);font-size:13px;text-decoration:none;letter-spacing:.06em}
+.hero{background:radial-gradient(900px 420px at 80% 10%,#2b2218,var(--ink) 65%);color:#f5f1ea;text-align:center;padding:68px 20px 76px}
+.eb{color:var(--gold2);font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 16px}
+.hero h1{font:500 44px/1.08 var(--serif);margin:0 auto;max-width:640px}.hero h1 em{color:var(--gold2)}
+.hero p.l{color:#b9b3a8;max-width:460px;margin:18px auto 28px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:13px 28px;font:600 14px var(--sans);letter-spacing:.05em;cursor:pointer;text-decoration:none;transition:.2s}.btn:hover{background:var(--gold2)}
+.btn.o{background:transparent;color:inherit;border:1px solid var(--gold)}
+main{max-width:1000px;margin:0 auto;padding:0 20px 60px}
+h2.c{font:500 34px/1.1 var(--serif);text-align:center;margin:68px 0 8px}h2.c::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:16px auto 0}
+.sub{text-align:center;color:var(--tx2);margin:0 0 28px}
+.g{display:grid;gap:14px}
+.pr{position:relative;background:linear-gradient(160deg,#1d1914,var(--ink));color:#f5f1ea;border:1px solid #ffffff12;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:6px;transition:.3s}
+.pr:hover{transform:translateY(-4px);border-color:var(--gold)}
+.pr .tg{align-self:flex-start;background:var(--gold);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:3px 11px;border-radius:99px}
+.pr h3{font:500 26px/1.15 var(--serif);margin:8px 0 0}.pr p{margin:0 0 14px;color:#b9b3a8;font-size:14px}.pr small{color:var(--gold2);font-size:12px;margin-top:auto}.pr .btn{margin-top:10px;text-align:center}
+.cd{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start;color:inherit;text-decoration:none;transition:.25s}a.cd:hover{border-color:var(--gold);transform:translateY(-3px)}
+.ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font-size:18px}
+.cd b{display:block;font:500 21px var(--serif)}.cd span{font-size:14px;color:var(--tx2);word-break:break-word}
+.fm{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:24px;max-width:620px;margin:28px auto 0}
+.fm h3{font:500 26px var(--serif);margin:0 0 4px}.fm p{margin:0 0 6px;color:var(--tx2);font-size:14px}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}textarea{min-height:100px;resize:vertical}
+.fm .btn{width:100%;margin-top:20px;border-radius:14px;padding:15px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 20px}summary{cursor:pointer;font:500 20px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--gold)}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--tx2);font-size:14px}
+.cta{margin-top:68px;background:radial-gradient(600px 300px at 50% 0,#2b2218,var(--ink));color:#f5f1ea;border-radius:28px;padding:48px 24px;text-align:center}
+.cta h2{font:500 36px var(--serif);margin:0 0 8px}.cta p{margin:0 0 22px;color:#b9b3a8}
+footer{border-top:1px solid var(--ln);padding:24px 16px;text-align:center;font-size:12px;color:var(--tx2)}
+.hide{display:none!important}
+@media (min-width:760px){.hero h1{font-size:62px}.hero{padding:96px 24px 104px}.g.p3{grid-template-columns:repeat(3,minmax(0,1fr))}.g.c2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="lg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="none" stroke="#b08d57"/><rect x="9" y="10" width="5" height="20" fill="#f5f1ea"/><rect x="17.5" y="10" width="5" height="20" fill="#f5f1ea"/><rect x="26" y="10" width="5" height="20" fill="#f5f1ea"/><rect x="12" y="10" width="3.5" height="12" fill="#b08d57"/><rect x="20.5" y="10" width="3.5" height="12" fill="#b08d57"/></svg>Harmonia</div><a class="n" href="index.html">Katalog piano →</a></header>
+
+<section class="hero"><p class="eb">More of us</p><h1>Mari <em>berbincang</em> tentang piano impianmu.</h1><p class="l">Ada promo, ada pertanyaan, atau ingin dibantu memilih? Tim Harmonia siap menjawab langsung lewat WhatsApp.</p><a class="btn" id="hw" href="#">Chat WhatsApp</a></section>
+
+<main>
+<h2 class="c">Promo untukmu</h2><p class="sub">Ketuk salah satu untuk menanyakan langsung ke kami.</p>
+<div class="g p3" id="pm"></div>
+
+<h2 class="c">Hubungi kami</h2><p class="sub">Pilih cara yang paling nyaman.</p>
+<div class="g c2" id="ct"></div>
+
+<div class="fm"><h3>Kirim pesan</h3><p>Pesanmu langsung terkirim ke WhatsApp kami.</p>
+<form id="f"><label for="n">Nama</label><input id="n" required autocomplete="name">
+<label for="t">Topik</label><select id="t"><option>Tanya produk</option><option>Tanya promo</option><option>Servis dan tuning</option><option>Pengiriman</option><option>Lainnya</option></select>
+<label for="m">Pesan</label><textarea id="m" required placeholder="Tulis pertanyaanmu di sini"></textarea>
+<button class="btn" type="submit">Kirim via WhatsApp</button></form></div>
+
+<h2 class="c">Pertanyaan umum</h2><p class="sub">Jawaban singkat sebelum kamu bertanya.</p>
+<div class="g" style="max-width:720px;margin:0 auto">
+<details><summary>Bagaimana cara memesan?</summary><p>Pilih piano di katalog, tambahkan ke keranjang, lalu isi data di halaman Checkout. Pesananmu terkirim ke WhatsApp kami dan kami konfirmasi ketersediaannya.</p></details>
+<details><summary>Boleh tanya-tanya dulu sebelum membeli?</summary><p>Tentu. Kami senang membantu membandingkan seri, menyesuaikan budget, dan memilih piano sesuai kebutuhan, baik untuk belajar maupun panggung.</p></details>
+<details><summary>Bagaimana pembayaran dan pengiriman?</summary><p>Detail pembayaran dan ongkos kirim kami konfirmasi lewat WhatsApp setelah pesananmu masuk. Untuk piano besar tersedia pengiriman kargo khusus.</p></details>
+<details><summary>Apakah tersedia servis dan tuning?</summary><p>Ya, tersedia jasa tuning dan servis. Tanyakan jadwal dan biayanya lewat form di atas.</p></details>
+</div>
+
+<section class="cta"><h2>Belum ketemu yang cocok?</h2><p>Ceritakan kebutuhanmu, kami bantu carikan.</p><a class="btn" id="hw2" href="#">Konsultasi gratis</a></section>
+</main>
+<footer>© 2026 Harmonia · Piano Yamaha</footer>
+
+<script>
+/* ====== UBAH DI SINI ====== */
+var CFG={
+ wa:"6285262018988",
+ alamat:"",      // contoh: "Jl. Contoh No. 12, Medan"
+ jam:"",         // contoh: "Senin–Sabtu, 09.00–17.00"
+ instagram:"",   // contoh: "harmonia.piano"
+ email:"",       // contoh: "halo@harmonia.id"
+ maps:""         // link Google Maps (opsional)
+};
+var PROMO=[
+ {tag:"Layanan",judul:"Konsultasi gratis",isi:"Bingung memilih seri? Ceritakan budget dan kebutuhanmu, kami bantu rekomendasikan.",info:"",tombol:"Tanya sekarang",pesan:"Halo Harmonia, saya mau konsultasi memilih piano."},
+ {tag:"Penawaran",judul:"Harga spesial",isi:"Tanyakan penawaran terbaik untuk piano yang kamu incar, termasuk unit stok terbatas.",info:"",tombol:"Minta penawaran",pesan:"Halo Harmonia, saya mau tanya penawaran harga spesial."},
+ {tag:"Paket",judul:"Piano plus aksesori",isi:"Butuh bangku, stand, atau pelindung sekalian? Tanyakan paket lengkapnya.",info:"",tombol:"Tanya paket",pesan:"Halo Harmonia, saya mau tanya paket piano beserta aksesorinya."}
+];
+/* ========================== */
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function wa(t){return "https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(t)}
+function go(t){var u=wa(t),w=null;try{w=window.open(u,"_blank","noopener")}catch(e){}if(!w)location.href=u}
+$("hw").href=wa("Halo Harmonia, saya mau tanya soal piano Yamaha.");$("hw").target="_blank";$("hw").rel="noopener";
+$("hw2").href=wa("Halo Harmonia, saya mau konsultasi memilih piano.");$("hw2").target="_blank";$("hw2").rel="noopener";
+$("pm").innerHTML=PROMO.map(function(p,i){return '<div class="pr"><span class="tg">'+esc(p.tag)+'</span><h3>'+esc(p.judul)+'</h3><p>'+esc(p.isi)+'</p>'+(p.info?'<small>'+esc(p.info)+'</small>':'')+'<button class="btn" data-i="'+i+'">'+esc(p.tombol)+'</button></div>'}).join("");
+$("pm").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(PROMO[b.dataset.i].pesan)});
+var C=[["💬","WhatsApp","Balasan cepat, tersedia kapan saja","https://wa.me/"+CFG.wa]];
+if(CFG.alamat)C.push(["📍","Alamat toko",CFG.alamat,CFG.maps||""]);
+if(CFG.jam)C.push(["🕘","Jam buka",CFG.jam,""]);
+if(CFG.instagram)C.push(["📷","Instagram","@"+CFG.instagram.replace("@",""),"https://instagram.com/"+CFG.instagram.replace("@","")]);
+if(CFG.email)C.push(["✉️","Email",CFG.email,"mailto:"+CFG.email]);
+$("ct").innerHTML=C.map(function(c){var h=c[3]?'<a class="cd" href="'+esc(c[3])+'" target="_blank" rel="noopener">':'<div class="cd">';return h+'<div class="ic">'+c[0]+'</div><div><b>'+c[1]+'</b><span>'+esc(c[2])+'</span></div>'+(c[3]?'</a>':'</div>')}).join("");
+$("f").addEventListener("submit",function(e){e.preventDefault();go("Halo Harmonia, saya "+$("n").value+".\nTopik: "+$("t").value+"\n\n"+$("m").value)});
+</script></body></html>
