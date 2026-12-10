@@ -188,7 +188,8 @@ function chips(){$("chips").innerHTML=cats.map(function(c){return '<button class
 function toast(m){var e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tT);tT=setTimeout(function(){e.classList.remove("show")},1800)}
 function go(id){var e=id==="top"?document.body:$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
 function wa(t){var u="https://wa.me/"+WA+"?text="+encodeURIComponent(t),w=null;try{w=window.open(u,"_blank","noopener")}catch(e){}if(!w)location.href=u}
-function count(){var n=0;for(var k in cart)n+=cart[k];$("cnt").textContent=n}
+function count(){var n=0;for(var k in cart)n+=cart[k];$("cnt").textContent=n;try{localStorage.setItem("hcart",JSON.stringify(Object.keys(cart).map(function(k){return{n:nm(P[k]),p:P[k][4],q:cart[k]}})))}catch(e){}}
+function loadCart(){var a=[];try{a=JSON.parse(localStorage.getItem("hcart")||"[]")}catch(e){}cart={};(Array.isArray(a)?a:[]).forEach(function(x){for(var i=0;i<P.length;i++)if(nm(P[i])===x.n){cart[i]=x.q;break}});var n=0;for(var k in cart)n+=cart[k];$("cnt").textContent=n}
 function total(){var t=0;for(var k in cart)t+=P[k][4]*cart[k];return t}
 function add(i){cart[i]=(cart[i]||0)+1;count();toast(nm(P[i])+" ditambahkan");if($("ov-c").classList.contains("show"))drawCart()}
 function hide(){$("ov-d").classList.remove("show");$("ov-c").classList.remove("show")}
@@ -196,7 +197,7 @@ function detail(i){var p=P[i];$("dt").innerHTML='<button class="x" data-act="clo
 function drawCart(){var h="",ks=Object.keys(cart);
 ks.forEach(function(k){var p=P[k];h+='<div class="ci"><b>'+nm(p)+'</b><b>'+rp(p[4]*cart[k])+'</b><small>'+rp(p[4])+' / unit</small><span></span><div class="q"><button data-m="'+k+'" aria-label="Kurangi">−</button><span>'+cart[k]+'</span><button data-p="'+k+'" aria-label="Tambah">+</button><button class="rm" data-r="'+k+'">Hapus</button></div></div>'});
 $("cl").style.cssText="display:flex;flex-direction:column;flex:1";
-$("cl").innerHTML=ks.length?h+'<div class="ftr"><div class="tot"><span>Total</span><span>'+rp(total())+'</span></div><button class="btn" data-act="order">Pesan via WhatsApp</button><button class="btn o" data-act="clear">Kosongkan keranjang</button></div>':'<div class="empty" style="padding:40px 0">Keranjang masih kosong.<br><br><button class="btn" data-go="produk">Lihat produk</button></div>'}
+$("cl").innerHTML=ks.length?h+'<div class="ftr"><div class="tot"><span>Total</span><span>'+rp(total())+'</span></div><a class="btn" href="checkout.html" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Lanjut ke Checkout</a><button class="btn o" data-act="order">Pesan cepat via WhatsApp</button><button class="btn o" data-act="clear">Kosongkan keranjang</button></div>':'<div class="empty" style="padding:40px 0">Keranjang masih kosong.<br><br><button class="btn" data-go="produk">Lihat produk</button></div>'}
 function order(){var t="Halo Harmonia, saya mau pesan:\n";for(var k in cart)t+="- "+nm(P[k])+" x"+cart[k]+" ("+rp(P[k][4]*cart[k])+")\n";wa(t+"Total: "+rp(total())+"\nMohon info ketersediaan dan pengiriman.")}
 document.addEventListener("click",function(e){
 var b=e.target.closest("[data-go],[data-act],[data-t],[data-c],[data-d],[data-a],[data-q],[data-m],[data-p],[data-r],.ov"),d;if(!b)return;d=b.dataset;
@@ -219,7 +220,7 @@ else if(d.act==="music")toggle()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
 $("q").addEventListener("input",draw);$("so").addEventListener("change",draw);
 $("hp").src=IMG.cfx;$("bn2").src=IMG.clav;
-var hi=new Image();hi.onload=function(){var c=document.createElement("canvas");c.width=1085;c.height=548;c.getContext("2d").drawImage(hi,0,0,1085,548,0,0,1085,548);$("bn").src=c.toDataURL("image/jpeg",.92)};hi.src=IMG.hero;chips();draw();
+var hi=new Image();hi.onload=function(){var c=document.createElement("canvas");c.width=1085;c.height=548;c.getContext("2d").drawImage(hi,0,0,1085,548,0,0,1085,548);$("bn").src=c.toDataURL("image/jpeg",.92)};hi.src=IMG.hero;chips();draw();loadCart();addEventListener("storage",function(e){if(e.key==="hcart"){loadCart();if($("ov-c").classList.contains("show"))drawCart()}});
 
 /* Musik latar + animasi pianis */
 var au=$("au"),bars=[],ac,an,fd,raf,muted=false;au.volume=.6;
