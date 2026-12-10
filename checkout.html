@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout – Harmonia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f4ee;--card:#fff;--tx:#1a1816;--tx2:#6f6a61;--ln:#e6e0d4;--gold:#b08d57;--gold2:#d4b27a;--ink:#14110f;--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12100e;--card:#1b1815;--tx:#f3efe7;--tx2:#a39d91;--ln:#2e2a25;--ink:#0b0a09}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:#f5f1ea;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #ffffff14}
+header b{font:600 21px var(--serif);letter-spacing:.22em;text-transform:uppercase}
+header a{color:var(--gold2);font-size:13px;text-decoration:none;letter-spacing:.06em}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font:500 38px/1.1 var(--serif);margin:0 0 4px}.sub{color:var(--tx2);margin:0 0 24px;font-size:14px}
+.wrap{display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:20px}
+h2{font:500 24px var(--serif);margin:0 0 12px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:14px}.it:last-of-type{border-bottom:0}
+.it small{color:var(--tx2)}.q{display:flex;align-items:center;gap:8px;margin-top:8px;grid-column:1/-1}
+.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer}
+.q .rm{margin-left:auto;width:auto;border:0;border-radius:8px;padding:0 8px;background:none;color:var(--gold);font-size:13px}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px;border-top:1px solid var(--gold);padding-top:14px;margin-top:6px}
+.note{font-size:12px;color:var(--tx2);margin:8px 0 0}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}textarea{min-height:84px;resize:vertical}
+.btn{display:block;width:100%;margin-top:20px;background:var(--gold);color:var(--ink);border:0;border-radius:14px;padding:15px;font:600 15px var(--sans);cursor:pointer;text-align:center;text-decoration:none;transition:.2s}.btn:hover{background:var(--gold2)}
+.btn.o{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.empty,.done{text-align:center;padding:40px 10px;color:var(--tx2)}.done h2{color:var(--tx)}
+.hide{display:none!important}
+@media (min-width:800px){.wrap{grid-template-columns:1.1fr .9fr;align-items:start}.sum{position:sticky;top:90px}}
+</style></head><body>
+<header><b>Harmonia</b><a href="index.html">← Kembali belanja</a></header>
+<main>
+<h1>Checkout</h1><p class="sub">Lengkapi data, lalu pesanan dikirim ke WhatsApp penjual.</p>
+<div id="done" class="box done hide"><h2>Pesanan terkirim 🎹</h2><p>Lanjutkan percakapan di WhatsApp. Kalau WhatsApp tidak terbuka otomatis, klik tombol di bawah.</p><a class="btn" id="wal" href="#" target="_blank" rel="noopener">Buka WhatsApp</a><a class="btn o" href="index.html">Kembali ke katalog</a></div>
+<div id="empty" class="box empty hide"><h2>Keranjang masih kosong</h2><p>Pilih piano dulu di katalog, lalu kembali ke sini.</p><a class="btn" href="index.html">Lihat katalog</a></div>
+<div class="wrap" id="wrap">
+<form class="box" id="f" autocomplete="on"><h2>Data pemesan</h2>
+<label for="nm">Nama lengkap</label><input id="nm" required autocomplete="name">
+<label for="hp">Nomor WhatsApp</label><input id="hp" type="tel" inputmode="tel" required autocomplete="tel" placeholder="08xxxxxxxxxx">
+<label for="sp">Pengiriman</label><select id="sp"><option>Kurir ekspedisi</option><option>Kargo khusus piano</option><option>Ambil di toko</option></select>
+<div id="ad"><label for="al">Alamat lengkap</label><textarea id="al" required autocomplete="street-address"></textarea>
+<label for="kt">Kota / Provinsi</label><input id="kt" required autocomplete="address-level2"></div>
+<label for="ct">Catatan (opsional)</label><textarea id="ct" placeholder="Misalnya jam pengiriman, lantai, atau permintaan lain"></textarea>
+<button class="btn" type="submit">Kirim pesanan via WhatsApp</button></form>
+<div class="box sum"><h2>Ringkasan pesanan</h2><div id="li"></div><div class="tot"><span>Total</span><span id="tt">Rp0</span></div><p class="note" id="nt"></p><p class="note">Ongkos kirim dan ketersediaan unit dikonfirmasi penjual lewat WhatsApp.</p></div>
+</div></main>
+<script>
+var WA="6285262018988",K="hcart",it=[];
+function $(i){return document.getElementById(i)}
+function rp(v){return v?"Rp"+v.toLocaleString("id-ID"):"Hubungi untuk harga"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function load(){try{it=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){it=[]}if(!Array.isArray(it))it=[]}
+function save(){try{localStorage.setItem(K,JSON.stringify(it))}catch(e){}}
+function total(){var t=0,u=false;it.forEach(function(x){if(x.p)t+=x.p*x.q;else u=true});return[t,u]}
+function draw(){var e=!it.length;$("empty").classList.toggle("hide",!e);$("wrap").classList.toggle("hide",e);if(e)return;
+$("li").innerHTML=it.map(function(x,i){return '<div class="it"><b>'+esc(x.n)+'</b><b>'+(x.p?rp(x.p*x.q):"-")+'</b><small>'+rp(x.p)+(x.p?" / unit":"")+'</small><span></span><div class="q"><button type="button" data-m="'+i+'" aria-label="Kurangi">−</button><span>'+x.q+'</span><button type="button" data-p="'+i+'" aria-label="Tambah">+</button><button type="button" class="rm" data-r="'+i+'">Hapus</button></div></div>'}).join("");
+var t=total();$("tt").textContent=rp(t[0])||"Rp0";$("nt").textContent=t[1]?"Total belum termasuk produk yang harganya perlu ditanyakan.":""}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-m],[data-p],[data-r]");if(!b)return;var d=b.dataset;
+if(d.m!==undefined){if(--it[d.m].q<1)it.splice(d.m,1)}else if(d.p!==undefined)it[d.p].q++;else it.splice(d.r,1);save();draw()});
+function ship(){var p=$("sp").value==="Ambil di toko";$("ad").classList.toggle("hide",p);$("al").required=!p;$("kt").required=!p}
+$("sp").addEventListener("change",ship);
+$("f").addEventListener("submit",function(e){e.preventDefault();if(!it.length)return;
+var t="Halo Harmonia, saya mau pesan:\n";it.forEach(function(x){t+="- "+x.n+" x"+x.q+" ("+(x.p?rp(x.p*x.q):"tanya harga")+")\n"});
+var s=total();t+="Total: "+rp(s[0])+(s[1]?" (belum termasuk item tanya harga)":"")+"\n\nNama: "+$("nm").value+"\nWhatsApp: "+$("hp").value+"\nPengiriman: "+$("sp").value;
+if($("sp").value!=="Ambil di toko")t+="\nAlamat: "+$("al").value+", "+$("kt").value;
+if($("ct").value)t+="\nCatatan: "+$("ct").value;
+var u="https://wa.me/"+WA+"?text="+encodeURIComponent(t),w=null;try{w=window.open(u,"_blank","noopener")}catch(x){}
+$("wal").href=u;$("wrap").classList.add("hide");$("done").classList.remove("hide");it=[];save();window.scrollTo(0,0)});
+addEventListener("storage",function(e){if(e.key===K){load();draw()}});
+load();ship();draw();
+</script></body></html>
